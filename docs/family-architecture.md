@@ -43,14 +43,24 @@ Neither case transfers domain ownership.
 | Rivet | First-party native hosts, RVT1, Racket embedding, native system/distribution services, and typed native clients | WebView application semantics, product rights, checkout, or commercial operations |
 | Glaze | Native WebView hosts, GLZ1, resource delivery, capability enforcement, web-frontend tooling, and WebView-oriented distribution | Native-control abstraction, product rights, checkout, or commercial operations |
 | Permit | Signed-rights vocabulary, credential and trust protocols, offline verification, pure policy evaluation, and issuer primitives | Prices, payment evidence, accounts, delivery workflows, UI/runtime services, or update signing |
-| Commerce | Provider adapters, authenticated payment journal, commercial projections, offer-to-rights intent, issuance workflow, claim delivery, reconciliation, and operator audit | Payment acquiring, tax/MoR promises, identity-provider behavior, client authorization, UI frameworks, or Permit wire semantics |
+| Commerce | Provider adapters, authenticated payment journal, commercial projections, offer-to-rights intent, issuance workflow, claim delivery, reconciliation, and operator audit | Payment acquiring, tax/MoR promises, identity-provider protocol implementation, client authorization, UI frameworks, or Permit wire semantics |
 
 The product still owns its user experience, feature meaning, commercial
 promises, choice of offline versus managed behavior, and the decision to adopt
 each optional component. Commerce stores versioned provider mappings and
-fulfilment policy, but it does not invent a product's feature model. An account
-or identity provider, when one exists, owns login and recovery; Commerce uses
-opaque stable subject identifiers instead of becoming an account system.
+fulfilment policy, but it does not invent a product's feature model. A mature identity provider owns authentication and identity recovery; Commerce owns customer mapping and commercial self-service. Products own recovery of product credentials.
+
+## Commercial deployment and customer lifecycle
+
+Foundation 2.0 (tracked by turlamai/keel#28) retains these five independently versioned repositories. Do not introduce separate identity, customer portal or notification repositories without demonstrated independent reuse and lower total maintenance cost.
+
+Commerce retains its headless domain core and adds an optional modular commercial application layer: customer mapping, authenticated customer portal, product catalog, order and rights recovery, notification jobs, operator views and reconciliation. These are logical modules, not mandatory microservices. Keep signing authority and provider credentials separately protected. A mature identity provider owns authentication; Commerce maps verified issuer/subject pairs to stable opaque customer IDs. Email is mutable contact information, never an ownership key. No custom authentication protocol.
+
+Product services own their data and product-specific credentials. A customer portal may initiate recovery through an authenticated, audience-bound, expiring, single-use authorization; the product verifies and atomically redeems it and rotates its own credentials. Never infer ownership from an unverified contact, order number or browser payment return. Legacy migration requires proof of existing account control plus verified identity; unsupported historical cases remain exceptional manual recovery.
+
+Publy is the initial commercial pilot (turlamai/commerce#82, turlamai/publy#124). Preserve existing account IDs, bindings, rights and business data during migration. Other products remain non-commercial until separately approved. Free local and self-hosted use must not acquire a mandatory hosted identity dependency.
+
+Release evidence includes customer isolation, replay and concurrent recovery, provider reconciliation, outage behavior, durable retries, redacted audit, backup/restore and staging acceptance. Fixture tests do not establish real merchant admission or production readiness. Existing offline credentials retain their documented semantics. Do not open checkout until existing product and provider gates pass.
 
 ## Composition profiles
 
