@@ -2,13 +2,13 @@
 
 ## Positioning
 
-Keel is the transport-neutral application contract for the family's desktop
-runtimes: one value model, one canonical byte encoding, one structured-error
+Keel is the family's application contract, independent of UI frameworks,
+platforms, and transports: one value model, one canonical byte encoding, one structured-error
 shape, one lifecycle vocabulary, one transport-neutral schema vocabulary, and
 one compatibility corpus. It depends on nothing beyond `base`. It does not
 own UI controls, transport frames, process embedding, HTTP, WebView
-messaging, or platform policy: Rivet keeps RVT1 and its native hosts, Glaze
-keeps GLZ1 and its WebView adapters. Consumers must reference published
+messaging, or platform policy. Keep UI and carrier dependencies in the
+consuming runtimes and adapters. Consumers must reference published
 `keel` catalog packages; vendoring or copying sources is not consumption.
 
 ## Normative text and compatibility
