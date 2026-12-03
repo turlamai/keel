@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/turlamai/keel/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/keel/actions/workflows/ci.yml) ![Racket](https://img.shields.io/badge/Racket-9.0%20%7C%209.3-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Version](https://img.shields.io/github/v/release/turlamai/keel?label=version)](https://github.com/turlamai/keel/releases/latest)
 
-`keel` 是 Racket 桌面运行时共享的传输中立应用契约。它为原生渲染与 WebView 渲染的技术栈提供同一个小型值模型、同一种规范字节编码、同一种结构化错误形态、同一套生命周期词汇、同一套传输中立的 schema 词汇，以及同一个兼容性语料库。契约主页见
+`keel` 是 Racket 运行时共享的应用契约，独立于 UI 框架、平台和传输机制。它为原生渲染与 WebView 渲染的技术栈提供同一个小型值模型、同一种规范字节编码、同一种结构化错误形态、同一套生命周期词汇、同一套传输中立的 schema 词汇，以及同一个兼容性语料库。契约主页见
 [keel.jrtx.site](https://keel.jrtx.site/)。
 
 本包刻意**不**负责 UI 控件、传输帧、进程嵌入、HTTP、WebView 消息或平台策略。Rivet 保留 RVT1 及其 WinUI 3 / SwiftUI-AppKit / GTK4 宿主；Glaze 保留 GLZ1 及其原生 WebView 适配器。

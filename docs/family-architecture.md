@@ -12,7 +12,7 @@ composition root and selects only the parts it needs.
 
 ```text
 Product
-├── presentation/runtime ──> Rivet or Glaze ──> Keel
+├── presentation/runtime ──> Rivet and/or Glaze ──> Keel
 ├── local authorization ───> Permit
 └── online commerce ────────> Commerce client ──> Commerce service
                                                     ├── provider adapters
@@ -66,17 +66,19 @@ Release evidence includes customer isolation, replay and concurrent recovery, pr
 
 Small products should be able to start with the smallest honest composition:
 
-- a free or non-commercial app uses Rivet or Glaze, and therefore Keel;
+- a free or non-commercial app may use Rivet, Glaze, or both, with Keel at the application boundary;
 - a manually fulfilled or fully offline paid app adds Permit, without Commerce;
 - an online-sale app adds the Commerce client and service;
 - timely refund, subscription, or device enforcement uses an explicit managed
   mechanism such as short-lived Permit activation leases. It never pretends a
   permanently offline credential can be remotely revoked.
 
-A product normally chooses Rivet or Glaze, not both. Shared product logic that
-truly must support both frameworks stays in an application-owned Racket
-library until a transport-neutral contract has been proven and belongs in
-Keel.
+A product can compose both runtimes around an application-owned Racket
+core. Domain logic stays in that core. Keel defines reusable
+application-boundary vocabulary independently of any UI framework, platform,
+or transport. Each runtime keeps its own UI and transport bindings, and
+neither runtime depends on the other. Add shared contract vocabulary to
+Keel when consumers demonstrate a common need.
 
 ## Change routing
 

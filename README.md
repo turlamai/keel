@@ -4,8 +4,8 @@
 
 [![CI](https://github.com/turlamai/keel/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/keel/actions/workflows/ci.yml) ![Racket](https://img.shields.io/badge/Racket-9.0%20%7C%209.3-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Version](https://img.shields.io/github/v/release/turlamai/keel?label=version)](https://github.com/turlamai/keel/releases/latest)
 
-`keel` is the transport-neutral application contract shared by
-Racket desktop runtimes. It gives native-rendered and WebView-rendered stacks
+`keel` is the application contract shared by Racket runtimes,
+independent of UI frameworks, platforms, and transports. It gives native-rendered and WebView-rendered stacks
 one small value model, one canonical byte encoding, one structured-error shape,
 one lifecycle vocabulary, one transport-neutral schema vocabulary, and one
 compatibility corpus. The contract homepage is
